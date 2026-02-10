@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能事务提醒系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">⏰</span>
+                    智能事务提醒
+                </h1>
+                <div class="current-time" id="currentTime"></div>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 添加任务表单 -->
+            <section class="add-task-section">
+                <div class="card">
+                    <h2>添加新任务</h2>
+                    <form class="task-form" id="taskForm">
+                        <div class="form-group">
+                            <input type="text" id="taskTitle" placeholder="任务标题" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="taskDescription" placeholder="任务描述（可选）" rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="taskDate">日期</label>
+                                <input type="date" id="taskDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="taskTime">时间</label>
+                                <input type="time" id="taskTime" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="priority">优先级</label>
+                            <select id="priority">
+                                <option value="low">低</option>
+                                <option value="medium" selected>中</option>
+                                <option value="high">高</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-icon">+</span>
+                            添加任务
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 任务列表 -->
+            <section class="tasks-section">
+                <div class="card">
+                    <div class="section-header">
+                        <h2>我的任务</h2>
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all">全部</button>
+                            <button class="filter-tab" data-filter="pending">待完成</button>
+                            <button class="filter-tab" data-filter="completed">已完成</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tasks-container" id="tasksContainer">
+                        <!-- 任务列表将动态生成 -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 通知提醒 -->
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <span class="notification-icon">🔔</span>
+            <span class="notification-text" id="notificationText"></span>
+        </div>
+    </div>
+
+    <!-- 编辑任务模态框 -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑任务</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form class="edit-form" id="editForm">
+                <input type="hidden" id="editTaskId">
+                <div class="form-group">
+                    <input type="text" id="editTaskTitle" placeholder="任务标题" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="editTaskDescription" placeholder="任务描述" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editTaskDate">日期</label>
+                        <input type="date" id="editTaskDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTaskTime">时间</label>
+                        <input type="time" id="editTaskTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editPriority">优先级</label>
+                    <select id="editPriority">
+                        <option value="low">低</option>
+                        <option value="medium">中</option>
+                        <option value="high">高</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelEdit">取消</button>
+                    <button type="submit" class="btn-primary">保存更改</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
